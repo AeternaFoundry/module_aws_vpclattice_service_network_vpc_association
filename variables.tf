@@ -13,6 +13,10 @@ Optional:
     - dns_options (block):
         - private_dns_preference (optional)
         - private_dns_specified_domains (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +30,11 @@ EOT
     dns_options = optional(object({
       private_dns_preference        = optional(string)
       private_dns_specified_domains = optional(set(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

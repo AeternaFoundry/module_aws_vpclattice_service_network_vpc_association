@@ -16,5 +16,14 @@ resource "aws_vpclattice_service_network_vpc_association" "vpclattice_service_ne
       private_dns_specified_domains = dns_options.value.private_dns_specified_domains
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
